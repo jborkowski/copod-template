@@ -5,7 +5,7 @@
 | Term | Meaning |
 |------|---------|
 | **GRPO** | Group Relative Policy Optimization (RL-style fine-tuning; often via TRL). |
-| **MLX** | Apple’s on-device ML framework; **Unsloth-MLX** targets Apple Silicon. |
+| **MLX** | Apple’s on-device ML framework; **[mlx-tune](https://github.com/ARahim3/mlx-tune)** exposes an Unsloth-compatible API on MLX (`mlx_tune`). |
 | **HF Hub** | Hugging Face Hub (models/datasets + API). |
 | **HF Bucket (Spaces)** | Storage bucket mounted as a volume in a [HF Space](https://huggingface.co/changelog/storage-buckets-for-spaces). |
 | **NV** | RunPod **network volume** (pod-attached disk). |
@@ -24,7 +24,7 @@
 - [ ] **Python 3.10+** venv on Mac; CUDA image on RunPod.
 - [ ] **`HF_TOKEN`** in `.env` locally or pod secrets ([docs/SECRETS.md](docs/SECRETS.md)).
 - [ ] **`pip install -r requirements-mlx.txt`** (Mac) or **`requirements-cuda.txt`** (GPU).
-- [ ] Install **Unsloth-MLX** on Mac per [Unsloth MLX install](https://docs.unsloth.ai/get-started/installing-mlx).
+- [ ] On Mac, `pip install -r requirements-mlx.txt` (includes **mlx-tune**; see [mlx-tune](https://github.com/ARahim3/mlx-tune)).
 - [ ] **`IMPORT_MLX`** correct in [notebooks/00_template_unsloth.ipynb](notebooks/00_template_unsloth.ipynb).
 - [ ] **`config.local.yaml`** from `config.local.yaml.example` for project-specific IDs.
 - [ ] After training: **upload** artifacts (`scripts/sync_to_hub.py`) and **stop** the GPU pod.

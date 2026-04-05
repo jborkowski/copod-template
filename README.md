@@ -1,6 +1,6 @@
 # Copod
 
-Research bootstrap template: **local Apple Silicon (Unsloth-MLX)** for fast iteration, **RunPod + Unsloth (CUDA)** for full training—same notebooks, one import switch.
+Research bootstrap template: **local Apple Silicon ([mlx-tune](https://github.com/ARahim3/mlx-tune))** for fast iteration, **RunPod + Unsloth (CUDA)** for full training—same notebooks, one import switch (`mlx_tune` vs `unsloth`).
 
 ## New project from this template
 
@@ -15,7 +15,7 @@ Research bootstrap template: **local Apple Silicon (Unsloth-MLX)** for fast iter
 |------|---------|
 | [notebooks/00_template_unsloth.ipynb](notebooks/00_template_unsloth.ipynb) | Notebook shell: optional `pip` cell, MLX vs CUDA import switch |
 | [requirements-cuda.txt](requirements-cuda.txt) | RunPod / Colab / CUDA Jupyter |
-| [requirements-mlx.txt](requirements-mlx.txt) | Mac MLX dev (no `bitsandbytes`; add Unsloth-MLX per docs) |
+| [requirements-mlx.txt](requirements-mlx.txt) | Mac MLX dev via **mlx-tune** (no `bitsandbytes`) |
 | [scripts/](scripts/) | Hub upload/download helpers |
 | [docs/](docs/) | RunPod, storage, secrets, TRL cheat sheet |
 | [GLOSSARY.md](GLOSSARY.md) | Abbreviations + setup checklist |

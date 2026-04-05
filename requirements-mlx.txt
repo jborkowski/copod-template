@@ -1,7 +1,7 @@
-# Apple Silicon (MLX) — no bitsandbytes.
-# Install Unsloth-MLX after this file (one-liner changes): https://docs.unsloth.ai/get-started/installing-mlx
-# Example: pip install "unsloth[mlx] @ git+https://github.com/unslothai/unsloth.git"
-torch
+# Apple Silicon — [mlx-tune](https://github.com/ARahim3/mlx-tune): Unsloth-compatible API on MLX (SFT, DPO, GRPO, …).
+# Formerly packaged as unsloth-mlx; use `from mlx_tune import FastLanguageModel`.
+# Optional: `pip install 'mlx-tune[audio]'` + ffmpeg for TTS/STT (see upstream README).
+mlx-tune
 transformers
 datasets
 accelerate
@@ -10,4 +10,3 @@ trl
 wandb
 python-dotenv
 huggingface_hub
-mlx
