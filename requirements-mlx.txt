@@ -1,6 +1,5 @@
-# Apple Silicon — [mlx-tune](https://github.com/ARahim3/mlx-tune): Unsloth-compatible API on MLX (SFT, DPO, GRPO, …).
-# Formerly packaged as unsloth-mlx; use `from mlx_tune import FastLanguageModel`.
-# Optional: `pip install 'mlx-tune[audio]'` + ffmpeg for TTS/STT (see upstream README).
+# Mac: prefer `uv sync` + `uv run jupyter lab` (see README) — deps are locked in uv.lock.
+# Pip-only fallback (not lockfile-synced with pyproject.toml):
 mlx-tune
 transformers
 datasets
@@ -10,3 +9,6 @@ trl
 wandb
 python-dotenv
 huggingface_hub
+jupyterlab>=4
+jupyterlab-lsp>=5
+python-lsp-server[rope]>=1.11

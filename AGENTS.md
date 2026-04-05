@@ -2,12 +2,12 @@
 
 Research bootstrap: **Jupyter** with **Apple Silicon / [mlx-tune](https://github.com/ARahim3/mlx-tune)** (`mlx_tune`, Unsloth-compatible API) for fast iteration and **CUDA / RunPod** (`unsloth`) for full training—the same notebook pattern, toggled via `IMPORT_MLX` in `notebooks/00_template_unsloth.ipynb`.
 
-**Stack:** Python 3.10+, split deps in `requirements-mlx.txt` (Mac; omits CUDA-only pieces like `bitsandbytes` in the usual flow) vs `requirements-cuda.txt` (GPU: TRL-oriented stack, `huggingface_hub`, `unsloth`); Hugging Face Hub + optional TRL patterns in `docs/CHEATSHEET.md`.
+**Stack:** **Mac:** `pyproject.toml` + `uv.lock` → `uv sync` / `uv run …` (mlx-tune + JupyterLab; no manual venv). **GPU:** `requirements-cuda.txt` (Unsloth CUDA, TRL stack). TRL patterns in `docs/CHEATSHEET.md`.
 
 ## Project map
 
 - `notebooks/00_template_unsloth.ipynb` — template shell: optional pip cell, MLX vs CUDA import switch
-- `requirements-mlx.txt` — Mac MLX via **mlx-tune** (PyPI); see [mlx-tune](https://github.com/ARahim3/mlx-tune)
+- `pyproject.toml`, `uv.lock` — Mac / MLX locked env (`uv sync`); optional pip mirror in `requirements-mlx.txt`
 - `requirements-cuda.txt` — RunPod / Colab / CUDA Jupyter
 - `scripts/` — Hub handoff (`sync_to_hub.py`), small dataset exports (`download_dataset_subset.py`)
 - `docs/` — RunPod, storage (`STORAGE.md`: Hub repos, HF Spaces buckets, tiers), secrets, TRL cheat sheet
@@ -21,14 +21,15 @@ Research bootstrap: **Jupyter** with **Apple Silicon / [mlx-tune](https://github
 | --- | --- |
 | `cp .env.example .env` | Local secrets scaffold (`HF_TOKEN`, optional `WANDB_API_KEY`, etc.) |
 | `cp config.local.yaml.example config.local.yaml` | Per-study model, dataset, and Hub output repo IDs |
-| `python -m venv .venv && source .venv/bin/activate` | Create and activate a venv (Mac/Linux) |
-| `pip install -r requirements-mlx.txt` | Mac / MLX-oriented install |
+| `uv sync` | Mac: create/update `.venv` from `uv.lock` (no `activate` needed) |
+| `uv run jupyter lab` | Mac: JupyterLab using project env; loads `.env` when present |
+| `pip install -r requirements-mlx.txt` | Mac pip-only fallback (prefer `uv sync`) |
 | `pip install -r requirements-cuda.txt` | CUDA GPU install (after a CUDA-capable PyTorch if the image default is CPU-only—see `docs/RUNPOD.md`) |
 | `gh repo create my-study --template OWNER/copod --private` | New study repo from the GitHub template (`OWNER` = template owner) |
 | `python scripts/download_dataset_subset.py --dataset HF_DATASET_ID [options]` | Save a small HF dataset split to JSONL for local dev (`--fraction`, `--max-rows`, `--output`; uses `HF_TOKEN` or `HUGGING_FACE_HUB_TOKEN`) |
 | `python scripts/sync_to_hub.py --local-dir PATH --repo-id USER/REPO [--private] ...` | Upload a local folder to the Hub; `--repo-type` defaults to `model` (`dataset` / `space` supported); optional `--path-in-repo` (uses `HF_TOKEN` or `HUGGING_FACE_HUB_TOKEN`) |
 
-Mac path uses **mlx-tune** (`pip install -r requirements-mlx.txt`); upstream docs: [github.com/ARahim3/mlx-tune](https://github.com/ARahim3/mlx-tune).
+Mac path: **`uv sync`** (mlx-tune + JupyterLab in lockfile); upstream: [mlx-tune](https://github.com/ARahim3/mlx-tune).
 
 </important>
 

@@ -9,13 +9,34 @@ Research bootstrap template: **local Apple Silicon ([mlx-tune](https://github.co
    `gh repo create my-study --template <owner>/copod --private`
 3. Clone your new repo and follow **[TEMPLATE.md](TEMPLATE.md)**.
 
+## Mac quick start (Apple Silicon, [uv](https://docs.astral.sh/uv/getting-started/installation/))
+
+No manual `python -m venv` / `activate` — uv owns `.venv` under this repo.
+
+```bash
+cd copod   # your clone
+cp .env.example .env          # add HF_TOKEN (and optional keys)
+cp config.local.yaml.example config.local.yaml   # optional: model / dataset / Hub ids
+uv sync                       # install locked deps into .venv
+uv run jupyter lab            # opens JupyterLab; use notebooks/00_template_unsloth.ipynb
+```
+
+Hub scripts use the same env: `uv run python scripts/download_dataset_subset.py` (swap script name as needed).
+
+`uv run` loads a project **`.env`** automatically when present (same vars as [docs/SECRETS.md](docs/SECRETS.md)). Set **`IMPORT_MLX = True`** in the template notebook.
+
+**LSP:** Notebooks get language features from **jupyterlab-lsp** + **python-lsp-server** (declared in [pyproject.toml](pyproject.toml), installed by `uv sync`). Editing `.py` in Cursor uses the editor’s own Python analysis (e.g. Pylance), not those packages.
+
+**Audio (TTS/STT) with mlx-tune:** `uv add 'mlx-tune[audio]'` then `uv lock` (and install `ffmpeg` per [mlx-tune](https://github.com/ARahim3/mlx-tune)).
+
 ## Layout
 
 | Path | Purpose |
 |------|---------|
-| [notebooks/00_template_unsloth.ipynb](notebooks/00_template_unsloth.ipynb) | Notebook shell: optional `pip` cell, MLX vs CUDA import switch |
+| [pyproject.toml](pyproject.toml) + [uv.lock](uv.lock) | **Mac:** `uv sync` / `uv run …` (locked mlx-tune stack + JupyterLab) |
+| [notebooks/00_template_unsloth.ipynb](notebooks/00_template_unsloth.ipynb) | Notebook shell: MLX vs CUDA import switch |
 | [requirements-cuda.txt](requirements-cuda.txt) | RunPod / Colab / CUDA Jupyter |
-| [requirements-mlx.txt](requirements-mlx.txt) | Mac MLX dev via **mlx-tune** (no `bitsandbytes`) |
+| [requirements-mlx.txt](requirements-mlx.txt) | Optional **pip** fallback for Mac (prefer uv + lockfile) |
 | [scripts/](scripts/) | Hub upload/download helpers |
 | [docs/](docs/) | RunPod, storage, secrets, TRL cheat sheet |
 | [GLOSSARY.md](GLOSSARY.md) | Abbreviations + setup checklist |

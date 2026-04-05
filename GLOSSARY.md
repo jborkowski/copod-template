@@ -21,10 +21,9 @@
 
 ## Setup checklist (quick)
 
-- [ ] **Python 3.10+** venv on Mac; CUDA image on RunPod.
+- [ ] **Mac:** [uv](https://docs.astral.sh/uv/) + **Python 3.10+** (see `.python-version`); **RunPod:** CUDA image.
 - [ ] **`HF_TOKEN`** in `.env` locally or pod secrets ([docs/SECRETS.md](docs/SECRETS.md)).
-- [ ] **`pip install -r requirements-mlx.txt`** (Mac) or **`requirements-cuda.txt`** (GPU).
-- [ ] On Mac, `pip install -r requirements-mlx.txt` (includes **mlx-tune**; see [mlx-tune](https://github.com/ARahim3/mlx-tune)).
+- [ ] **Mac:** `uv sync` then `uv run jupyter lab` (see [README](README.md)); **GPU:** `pip install -r requirements-cuda.txt`.
 - [ ] **`IMPORT_MLX`** correct in [notebooks/00_template_unsloth.ipynb](notebooks/00_template_unsloth.ipynb).
 - [ ] **`config.local.yaml`** from `config.local.yaml.example` for project-specific IDs.
 - [ ] After training: **upload** artifacts (`scripts/sync_to_hub.py`) and **stop** the GPU pod.
