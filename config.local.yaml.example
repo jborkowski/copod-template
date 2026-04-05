@@ -1,0 +1,7 @@
+# Copy to `config.local.yaml` (gitignored) and fill per project.
+project_name: my-research-run
+base_model_id: Qwen/Qwen2.5-7B-Instruct
+dataset_id: your-org/your-dataset
+hub_model_repo: your-username/your-model-output
+max_samples_dev: 500
+num_train_epochs_dev: 1

@@ -1,0 +1,12 @@
+# GPU / RunPod / Colab — CUDA stack + TRL + Unsloth (see README for torch+CUDA index if needed).
+torch
+transformers
+datasets
+accelerate
+peft
+bitsandbytes
+trl
+wandb
+python-dotenv
+huggingface_hub
+unsloth

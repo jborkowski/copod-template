@@ -1,0 +1,13 @@
+# Apple Silicon (MLX) — no bitsandbytes.
+# Install Unsloth-MLX after this file (one-liner changes): https://docs.unsloth.ai/get-started/installing-mlx
+# Example: pip install "unsloth[mlx] @ git+https://github.com/unslothai/unsloth.git"
+torch
+transformers
+datasets
+accelerate
+peft
+trl
+wandb
+python-dotenv
+huggingface_hub
+mlx
